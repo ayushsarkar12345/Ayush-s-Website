@@ -1,0 +1,213 @@
+:root {
+    --bg-color: #050505;
+    --primary: #00f3ff;
+    --secondary: #bc13fe;
+    --text-main: #e0e0e0;
+    --font-main: 'Share Tech Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* Canvas Background */
+#matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--primary);
+    padding-bottom: 1rem;
+    margin-bottom: 4rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--primary);
+    text-shadow: 0 0 5px var(--primary);
+}
+
+nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 2rem;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+    text-shadow: 0 0 8px var(--primary);
+}
+
+/* Hero Section */
+#hero {
+    margin-bottom: 5rem;
+}
+
+.sys-msg {
+    color: #4af626;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+h1 {
+    font-size: 4rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+}
+
+/* CSS Glitch Effect */
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--secondary);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--primary);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 31px, 0); }
+    20% { clip: rect(62px, 9999px, 13px, 0); }
+    40% { clip: rect(34px, 9999px, 81px, 0); }
+    60% { clip: rect(89px, 9999px, 95px, 0); }
+    80% { clip: rect(21px, 9999px, 42px, 0); }
+    100% { clip: rect(75px, 9999px, 63px, 0); }
+}
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    20% { clip: rect(12px, 9999px, 54px, 0); }
+    40% { clip: rect(89px, 9999px, 22px, 0); }
+    60% { clip: rect(45px, 9999px, 76px, 0); }
+    80% { clip: rect(9px, 9999px, 34px, 0); }
+    100% { clip: rect(55px, 9999px, 88px, 0); }
+}
+
+h2 {
+    color: var(--secondary);
+    font-size: 1.5rem;
+    height: 2rem;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 5px var(--secondary);
+}
+
+/* HUD Box */
+.hud-box {
+    border-left: 3px solid var(--primary);
+    padding: 1rem 1.5rem;
+    background: rgba(0, 243, 255, 0.05);
+    max-width: 400px;
+    box-shadow: inset 20px 0 50px -20px rgba(0, 243, 255, 0.1);
+}
+
+.hud-line {
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+/* Projects Grid */
+h3 {
+    color: var(--primary);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid #333;
+    padding: 1.5rem;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid var(--primary);
+    border-left: 2px solid var(--primary);
+}
+
+.card-header {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tag {
+    font-size: 0.8rem;
+    color: var(--secondary);
+    border: 1px solid var(--secondary);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+}
